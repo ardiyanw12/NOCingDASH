@@ -1,0 +1,6 @@
+# Architecture
+React → HTTPS gateway → Go REST/SSE/WS → domain modules → PostgreSQL/TimescaleDB. Valkey cache and job delivery; PostgreSQL authoritative job state. Workers: sync, monitoring, provisioning, backup, notification, Telegram; separate CWMP/USP, VPN and proxy processes. MQTT TLS broker private. Local/S3 file adapter. Router API and CPE traffic via dedicated VPN; remote CPE uses dynamic forwarding on selected router. Public dashboard and restricted temporary WinBox listeners separated from private ACS/broker.
+## Boundaries
+Domain modules own business rules; adapters handle RouterOS, CWMP, USP, storage. API writes transactionally persist desired state + outbox; worker claims job, revalidates scope/quota/expiry, applies, verifies, records outcome. Events drive SSE/WS; never broadcast unscoped. No distributed transaction with router; reconcile partial effects. Separate privileged networking process from API. Worker separation via configuration, same Go codebase.
+## Repository proposal
+apps/web; backend/cmd/{api,worker,monitor,acs,vpn,proxy,telegram}; backend/internal domain packages; backend/migrations; api/openapi.yaml; packages/api-client; deploy; scripts; tests/{integration,e2e,load,simulators}; docs. ADRs record implementation choices. See module specs for behavior.

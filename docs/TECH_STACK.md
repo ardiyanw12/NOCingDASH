@@ -1,0 +1,3 @@
+# Technology standards
+Confirmed: Go, React TypeScript Vite, PostgreSQL + TimescaleDB, Valkey, Docker Compose, REST + SSE/WS, MQTT TLS, local/S3, monorepo.
+Proposed libraries approved subject to verification: Chi, pgx, sqlc, Goose, go-routeros, Koanf, slog, Argon2id, encoding/xml, protobuf, Eclipse Paho, Mosquitto, TanStack Router/Query/Table, Zustand, React Hook Form, Zod, shadcn/ui, Tailwind, ECharts, Lucide, i18next, Playwright, k6, Caddy. VPN: WireGuard, xl2tpd, strongSwan. Verify current versions, API compatibility, licenses and maintenance before pinning; no versions have been verified in this document. Prefer explicit SQL and typed interfaces. CI lint/test/build and dependency/license scan.
