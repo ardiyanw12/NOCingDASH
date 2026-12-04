@@ -17,7 +17,7 @@ func main() {
 		addr = ":8080"
 	}
 
-	server := &http.Server{Addr: addr, Handler: liveHandler()}
+	server := newServer(addr)
 	stopped := make(chan os.Signal, 1)
 	signal.Notify(stopped, os.Interrupt, syscall.SIGTERM)
 	defer signal.Stop(stopped)
