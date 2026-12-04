@@ -1,16 +1,29 @@
-# AGENTS — NOCingDASH
-## Kontrak kerja
-Baca PRD, architecture, security, database, API, roadmap, acceptance dan modul terkait sebelum coding. Keputusan pengguna mengalahkan usulan teknis; jangan mengubah scope tanpa persetujuan. Catat keputusan teknis dalam ADR. Kerjakan phase berurutan berdasarkan dependency; jangan lanjut sebelum gate lulus atau blocker dilaporkan.
-## Implementasi
-- Go modular monolith, workers dapat dipisah; React TypeScript Vite; PostgreSQL/TimescaleDB, Valkey; Docker Compose.
-- Tidak ada mock pada production path, placeholder yang diklaim selesai, hardcoded secret atau data tenant. Simulator hanya untuk pengujian.
-- Semua operasi tenant-scoped, RBAC dan RLS; uji akses lintas tenant dan site termasuk job, cache, file, Telegram dan proxy.
-- Migrasi database wajib; perubahan API memperbarui OpenAPI dan generated TypeScript client. Validasi input server-side.
-- Job durable, idempotent, bounded concurrency, retry dengan jitter, verifikasi hasil perangkat. Jangan overwrite konflik otomatis.
-- Jangan menjalankan perubahan router/ONT nyata tanpa otorisasi lingkungan uji; gunakan simulator/CHR terlebih dahulu. Jangan log credential.
-- Library harus diverifikasi lisensi, versi, kompatibilitas dan maintenance; pin dependency dan image. Proprietary tidak berarti dependency bebas kewajiban lisensi.
-## Gate
-Unit, integration, E2E dan security tests relevan; lint/typecheck/build; review migration dan rollback; bukti test dan daftar blocker. Update dokumentasi dan status phase. Jangan menyatakan production-ready sebelum pengujian perangkat fisik, recovery dan load test lulus.
+# NOCingDASH
 
-## Framework-first / library-first (v1.1)
-Read docs/FRAMEWORKS.md, LIBRARIES.md, DEPENDENCY_POLICY.md and LICENSE_COMPLIANCE.md before choosing dependencies. Reuse standard library, framework capabilities, maintained libraries and existing infrastructure before custom implementation. Prefer Gin + Refine + shadcn/ui subject to compatibility and license gate. Record alternatives and justification for custom code; install only dependencies required by current phase. Keep native TR-069 engine without GenieACS; no additional ACS protocol or broker in scope. Preserve all other requirements. Never bypass server-side RBAC/RLS using frontend framework controls. PostgreSQL is authoritative for durable jobs. Do not claim dependency verification until evidence is recorded.
+Integrated network operations platform for ISP operations. Product direction, requirements, architecture, and phase gates live in canonical documentation under `docs/`.
+
+## Start here
+
+- [Product goals](docs/GOAL.md)
+- [Product requirements (PRD)](docs/PRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Technology standards](docs/TECH_STACK.md)
+- [Framework candidates](docs/FRAMEWORKS.md)
+- [Library catalog](docs/LIBRARIES.md)
+- [Dependency policy](docs/DEPENDENCY_POLICY.md)
+- [License compliance policy](docs/LICENSE_COMPLIANCE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
+- [API contract](docs/API.md)
+- [Security](docs/SECURITY.md)
+- [Database design](docs/DATABASE.md)
+- [Testing strategy](docs/TESTING.md)
+- [Documentation audit and root-file mapping](docs/DOCUMENTATION_AUDIT.md)
+
+Module specifications are indexed in [`docs/modules/README.md`](docs/modules/README.md). Agent workflow and implementation rules live in [`AGENTS.md`](AGENTS.md). Documentation-reconciliation tracking lives in `PROGRESS.md`, `TASKS.md`, `BLOCKERS.md`, `DECISIONS.md`, and `CHANGELOG.md`; Phase 0 implementation has not started.
+
+## Development checks
+
+Run `bash scripts/check.sh` to execute backend tests/vet/build, frontend lockfile install/test/build, and Compose configuration validation. Requires Go 1.27.4, Node 26.14.0/npm, and Docker Compose v2. The script writes build output only to ignored `/tmp`/`dist` paths and supplies a temporary non-secret value for Compose config validation; it does not create `.env` or start services. Individual checks pass locally; wrapper completion and GitHub Actions execution still require verification.
+
+See [roadmap](docs/ROADMAP.md) for phase sequence and gates. These checks do not mean the Phase 0 clean-checkout CI/reproducibility gate has passed. Workflow details: [CI notes](.github/workflows/README.md).

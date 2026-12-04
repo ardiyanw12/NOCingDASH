@@ -16,8 +16,7 @@ All mandatory before production release. Evidence must include test command, env
 | AC12 | Alerts | grouped outage, threshold hierarchy, recovery and delivery |
 | AC13 | Remote | WinBox restricted; same CPE IP across sites resolves correctly; expiry/revoke/cleanup |
 | AC14 | CWMP | authenticated auto enrollment, read/write/reboot, fallback Inform |
-| AC15 | USP | MQTT TLS, native protobuf get/set/operate/notify, tenant topic isolation |
-| AC16 | ACS | scoped auto association/manual mapping, dynamic adapters, provisioning idempotency |
+| AC15 | ACS | scoped auto association/manual mapping, dynamic adapters, provisioning idempotency |
 | AC17 | Firmware/diagnostics | supported operations succeed; incompatible firmware rejected |
 | AC18 | Telegram | linked account, monitoring and customer actions, permissions and confirmations |
 | AC19 | Quota/expiry | atomic limits; expired tenant read-only, monitoring continues |
@@ -28,3 +27,6 @@ All mandatory before production release. Evidence must include test command, env
 | AC24 | Physical devices | documented tested CHR and CPE compatibility matrix |
 ## Proposed performance budget (requires benchmark approval)
 API read p95 ≤300ms, write acceptance p95 ≤500ms (not device completion), initial dashboard ≤3s on defined test network; 24h soak, bounded backlog and recovery after reconnect burst; RPO ≤24h/RTO ≤4h. 99.9% availability aspirational, not guaranteed on single host. Establish exact workload mix, burst size and network latency before final load gate; report measured results rather than silently lowering target.
+
+## Dependency gate
+For each introduced dependency, record version, license, maintenance, compatibility, security scan and reproducible build. Verify generated API client integration, server-side permission enforcement and durable job recovery independently of framework. No unused protocol services in deployment.

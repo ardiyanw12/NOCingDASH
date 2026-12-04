@@ -1,2 +1,3 @@
-# UI/UX
-UniFi-inspired minimal, desktop-first responsive desktop/tablet/mobile, light/dark/system, Indonesian/English i18n. Do not copy proprietary assets. Sidebar: Overview, Customers (PPPoE/Static), Sites, Devices, ACS, VPN, Remote, Sync, Alerts, Backup, Users, Audit, Settings. Separate Super Admin workspace. Tenant/site switcher, global search, compact tables, server pagination, contextual detail drawer, accessible keyboard/focus/contrast. Distinguish administrative/connection/sync states and stale/unknown. Customer detail: connection, traffic, CPE, optical, jobs, history. Bulk preview/results, confirm destructive actions, conflict side-by-side comparison. Setup wizard creates Super Admin, configures base URL/storage/VPN and validates dependencies. No fake production metrics. UI acceptance: responsive layouts, both languages, all themes, loading/empty/error states, permissions enforced server-side.
+# Acceptance criteria
+
+This root path is retained for compatibility. Canonical content lives in [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md).

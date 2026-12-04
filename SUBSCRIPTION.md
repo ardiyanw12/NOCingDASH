@@ -1,2 +1,3 @@
-# License compliance
-Product is proprietary, self-hosted and SaaS. Prefer permissive MIT/BSD/Apache dependencies where suitable, but verify exact versions and transitive licenses. Produce SBOM and third-party notices; retain required copyright and license texts. Review source-disclosure, linking, redistribution, hosted-service and trademark conditions separately. In particular review TimescaleDB edition/features and SaaS restrictions, VPN binaries, pgBackRest, Caddy plugins, and any code reused from ACS projects. Separate process boundaries do not automatically resolve obligations. Do not copy GenieACS/FreeACS source without review; use official CWMP specifications and independently implemented business logic. Record approval before distributing images or binaries. This is a policy, not a completed legal or license audit.
+# SUBSCRIPTION
+
+This root path is retained for compatibility. Canonical content lives in [SUBSCRIPTION](docs/modules/SUBSCRIPTION.md).

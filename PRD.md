@@ -1,2 +1,3 @@
-# Deployment
-Docker Compose single Linux host, 4 vCPU/8GB target; optional separate workers/database/storage. Proposed services web, api, worker, monitor, acs, vpn, proxy, telegram, postgres-timescale, valkey, caddy. Private service networks, persistent volumes, healthchecks, graceful shutdown, pinned images, resource limits. VPN service alone receives required networking capabilities; no blanket privileged containers. Public HTTPS and VPN listeners; temporary WinBox ports restricted; ACS private. Setup wizard single-use, validate secrets, DNS/TLS, VPN ranges, storage and migrations. Local storage default, S3 optional. Backup before upgrade, migration/recovery procedure, monitor disk and job backlog. Storage sizing TBD: 10k customers at 60s yields 14.4M samples/day, 100.8M in 7 days; 100B/sample ≈10.08GB raw excluding indexes/WAL/backup. NVMe recommended; benchmark actual usage. No compose file or executable installation supplied by this documentation package.
+# PRD v1.1 — NOCingDASH
+
+This root path is retained for compatibility. Canonical content lives in [PRD v1.1 — NOCingDASH](docs/PRD.md).
