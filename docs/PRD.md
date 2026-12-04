@@ -1,5 +1,5 @@
-# PRD v1.0 — NOCingDASH
-Status: baseline requirement final berdasarkan Tahap 1–7. Detail teknis yang belum dipilih ditandai sebagai usulan atau TBD. Target pengguna ISP/RT-RW Net/operator (segmentasi usulan).
+# PRD v1.1 — NOCingDASH
+Status: baseline requirement final berdasarkan Tahap 1–7. Detail teknis yang belum dipilih ditandai sebagai usulan atau TBD. Target pengguna ISP/RT-RW Net/operator (segmentasi usulan). Riwayat v1.0 dipertahankan; revisi v1.1 dan rekonsiliasi scope tercatat di bagian revisi.
 ## Tujuan
 Satu dashboard mengelola pelanggan PPPoE/static, router, CPE, monitoring dan remote access lintas site dan perusahaan. Kurangi konfigurasi manual dan duplikasi, pertahankan konsistensi DB/router, isolasi tenant. Tidak ada portal pelanggan pada MVP.
 ## Requirement terkonfirmasi (90 keputusan)
@@ -51,8 +51,8 @@ Satu dashboard mengelola pelanggan PPPoE/static, router, CPE, monitoring dan rem
 14. Scheduled/manual MikroTik backup.
 Tambahan scope: Custom ACS.
 ### Tahap 5 (16)
-1. Native ACS tanpa GenieACS.
-2. TR-069 dan TR-369 sejak awal.
+1. Native TR-069 ACS tanpa GenieACS.
+2. TR-069 sejak awal; TR-369/USP di luar scope MVP sesuai Master Development Instruction.
 3. ACS VPN-only.
 4. URL dan credentials unik per tenant.
 5. Auto enrollment perangkat terautentikasi.
@@ -74,7 +74,7 @@ Tambahan scope: Custom ACS.
 4. Valkey + durable job state PostgreSQL.
 5. Modular monolith + separable workers.
 6. REST + SSE/WebSocket.
-7. USP MQTT TLS.
+7. USP Controller and MQTT infrastructure are excluded from current product scope; do not build them in MVP.
 8. Local filesystem dengan opsi S3-compatible.
 9. 4 vCPU/8 GB RAM.
 10. 10.000 pelanggan/100 MikroTik.
@@ -104,4 +104,9 @@ Tambahan scope: Custom ACS.
 ## Scope dan batasan
 MVP mencakup semua modul pada docs/modules. Billing pelanggan ISP, OLT management, GenieACS, LibreQoS, payment gateway, mass firmware upgrade, automated router restore dan SSO bukan scope wajib. API/webhook menyediakan jalur integrasi masa depan. Username/password adalah metode login yang disetujui; 2FA bukan syarat MVP.
 ## Sukses
-Lulus seluruh acceptance gate, isolasi tenant, operasi router terverifikasi, recovery dan benchmark pada target kapasitas. Tidak ada klaim kompatibilitas universal CPE. Lihat ACCEPTANCE_CRITERIA.md.
+Lulus seluruh acceptance gate, isolasi tenant, operasi router terverifikasi, recovery dan benchmark pada target kapasitas. Tidak ada klaim kompatibilitas universal CPE. Lihat [acceptance criteria](ACCEPTANCE_CRITERIA.md).
+
+## Revision v1.1 and current scope reconciliation
+Framework-first and library-first are required development policies. Gin, Refine and shadcn/ui are preferred candidates pending verification; see [dependency policy](DEPENDENCY_POLICY.md) and [framework candidates](FRAMEWORKS.md). Candidate versions, compatibility, maintenance and licenses remain subject to verification.
+
+The v1.1 revision changed native ACS scope to TR-069 only and excluded additional device-management protocols and an MQTT broker. Current product scope further explicitly excludes TR-369, USP Controller, and MQTT infrastructure per the user's Master Development Instruction. This current scope statement supersedes any earlier conflicting protocol requirement. All other capacity, feature, security and deployment requirements remain unchanged. The numbered baseline retains the 90 original decision slots; excluded protocol slots remain explicit out-of-scope entries, not implementation requirements.

@@ -1,5 +1,3 @@
-# CUSTOMER
+# PROVISIONING
 
-Identitas tampilan username PPPoE atau nama queue; UUID internal usulan untuk histori. Unik per router; IP validation per routing domain. Satu koneksi per customer, banyak CPE. PPPoE CRUD secret, existing profile, pool, local/remote IP, active session, caller ID, traffic, disconnect. Static: satu queue dengan multiple IP berbagi limit (usulan), parent queue, template atau manual upload/download, limit-at/priority/queue type; address list pada router sama. Suspend PPPoE disable secret dan disconnect; static masukkan seluruh IP ke suspend list. Generate firewall script, admin confirm dan verify rule sebelum status sukses; tangani FastTrack dan arah trafik sesuai kebijakan. Unsuspend hanya hapus entry milik sistem. Soft delete DB dan hapus konfigurasi terkait yang dimiliki pelanggan, jangan hapus parent/shared profile. Status administrative, connection, sync terpisah. Bulk create/edit/suspend/unsuspend/delete: preview, validasi per row, durable job, partial results, audit. CSV/XLSX import/export tenant-scoped, jangan export password default; cegah formula injection. Gate: multi-IP, partial failure, retry, rename dan delete offline.
-
-See PRD, SECURITY and ACCEPTANCE_CRITERIA for cross-cutting requirements.
+This root path is retained for compatibility. Canonical content lives in [PROVISIONING](docs/modules/PROVISIONING.md).

@@ -1,5 +1,3 @@
-# SYNC ENGINE
+# TENANT
 
-Initial import seluruh PPP secrets dan simple queues sebagai inventaris; klasifikasi PPPoE vs non-PPPoE, parent/dynamic/subnet queues; ambigu masuk review, bukan otomatis customer. Simpan observed router, desired DB dan last agreed snapshot. Perubahan satu sisi dipropagasi; perubahan identik dianggap synced; konflik field yang bertentangan tidak overwrite, Admin memilih nilai dan revalidasi versi. Disjoint merge hanya bila aman (usulan). External deletion menjadi Missing dan review; jangan hapus otomatis. Scheduled/manual sync dan immediate enqueue setelah dashboard write. Offline pending; saat reconnect re-read sebelum apply. Job durable PostgreSQL, per-router serialization untuk mutation, idempotency key, retry/backoff, verify readback, audit. Status pending/syncing/synced/conflict/missing/failed/offline. Gate: restart di tengah apply, external edits, duplicate import, partial queue/address list failure.
-
-See PRD, SECURITY and ACCEPTANCE_CRITERIA for cross-cutting requirements.
+This root path is retained for compatibility. Canonical content lives in [TENANT](docs/modules/TENANT.md).

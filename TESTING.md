@@ -1,4 +1,3 @@
-# Technology standards v1.1
-Confirmed: Go, React TypeScript Vite, PostgreSQL + TimescaleDB, Valkey, Docker Compose, REST + SSE/WS, local/S3, monorepo, native TR-069 only.
-Preferred framework candidates: Gin, Refine, shadcn/ui. See FRAMEWORKS.md and LIBRARIES.md for module-level selections. These supersede earlier Chi and TanStack Router proposals; verify compatibility before pinning. React Router with Refine integration is preferred. Explicit SQL via sqlc + pgx; no second ORM. PostgreSQL durable jobs and transactional outbox remain authoritative; Asynq/Valkey is a candidate delivery layer, not source of truth.
-Infrastructure: Caddy, WireGuard, xl2tpd/pppd, strongSwan, pgBackRest. No broker required for ACS. Follow DEPENDENCY_POLICY.md and LICENSE_COMPLIANCE.md. No dependency versions, licenses or benchmarks have been verified in this package.
+# Testing strategy
+
+This root path is retained for compatibility. Canonical content lives in [Testing strategy](docs/TESTING.md).

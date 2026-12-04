@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+backend/api
+apps/web/tsconfig.tsbuildinfo
+
+# Go and Node project build outputs
+/backend/backend
+/apps/web/dist/
+/apps/web/node_modules/
+
+# Per-worktree validation output
+/tmp/

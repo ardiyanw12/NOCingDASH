@@ -1,5 +1,5 @@
-# USP ENGINE
+# USP ENGINE — OUT OF SCOPE
 
-Native TR-369 USP Controller, MQTT TLS private broker. Tenant-specific broker endpoint/credentials dan topic ACL; endpoint ID scoped, authenticated auto enrollment, quota. Protobuf USP Record/Message, Get/Set/GetSupportedDM, Add/Delete, Operate, Notify/Subscription sesuai agent capabilities. Correlate message ID, timeout, duplicate handling, reconnect, subscription lifecycle; implement mandatory protocol behavior per selected spec revision (TBD). Tidak menggunakan CWMP periodic Inform untuk USP. Gate: simulator dan physical USP agent registration, get/set/operate/notify, TLS, cross-tenant topic denial.
+TR-369 USP Controller and MQTT infrastructure are excluded from current product scope by the Master Development Instruction. This file remains as a path-stable notice; it defines no implementation or acceptance requirements.
 
-See PRD, SECURITY and ACCEPTANCE_CRITERIA for cross-cutting requirements.
+See [product requirements](../PRD.md) for current product scope.
