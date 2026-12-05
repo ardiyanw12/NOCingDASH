@@ -9,16 +9,17 @@
 - [x] Consolidate unique PRD, dependency, framework, library, and license content before replacing root copies.
 - [x] Preserve existing architecture content and append a dated implementation changelog section in `CHANGELOG.md`.
 
-## Phase 0 — Tasks 1–3 local foundation complete; Task 4 validation partially blocked
+## Phase 0 — Tasks 1–3 foundation complete; Task 4 code/CI checks passed; dependency closeout open
 - [x] Prepare Phase 0 plan from [roadmap](docs/ROADMAP.md) and canonical docs: [Phase 0 plan](docs/superpowers/plans/2026-12-04-phase-0.md).
-- [x] Complete Task 1 pre-implementation planning only; record host baseline, proposals and unresolved verifications in `BLOCKERS.md` and `DECISIONS.md`.
+- [x] Complete Task 1 pre-implementation planning and record decisions/blockers.
 - [x] User approved Go/Node, module path, npm lockfile, Ubuntu/GitHub Actions, single-module and Docker Compose v2 proposals.
-- [x] Task 2: Go module/API liveness route and React/Vite shell with pinned package lock; no Compose/database images added.
-- [x] Go tests/vet/build pass, including `/live`, unknown-path 404, and non-GET 405. Frontend npm ci/test/build pass under approved Node 26.14.0/npm 11.21.3; source-contract test is static, not runtime DOM/a11y verification.
-- [x] Rerun frontend npm ci/test/build in Node `26.14.0`/npm `11.21.3` environment; all pass with no engine warning.
-- [x] Task 3 local PostgreSQL/TimescaleDB + Valkey Compose setup validated; named-volume persistence and clean stop tested.
-- [x] Full `scripts/check.sh` passed from the user terminal with approved PATH: Go test, npm ci, frontend source-contract test, Vite build, and Compose config validation; stderr empty.
-- [ ] Verify GitHub Actions workflow from a clean checkout and record run evidence. Images/license/security still require review before production use.
-- [ ] Verify reproducible build/test gate; record evidence before advancing.
+- [x] Task 2 API liveness route and React/Vite shell; Go tests/vet/build and frontend npm ci/test/build pass. Frontend check is static source contract, not rendered accessibility verification.
+- [x] Task 3 local PostgreSQL/TimescaleDB + Valkey Compose setup; named-volume persistence and clean stop tested.
+- [x] Readiness `/ready` endpoint with independent bounded PostgreSQL and Valkey checks, DSN-safe error logging, regression tests; reviewed independently.
+- [x] Git Bash `scripts/check.sh` passes with approved Go 1.27.4, Node 26.14.0, npm 11.21.3; Compose config and `git diff --check` pass locally.
+- [x] Live PostgreSQL/Valkey smoke: services healthy, `pg_isready` accepts, Valkey `PONG`, GET `/ready` HTTP 200 with both checks `ok`; no persistent credentials.
+- [x] GitHub Actions clean-checkout `verify` passed for exact SHA `5095f0b447fe4511b5e301c716d2ab3bd547e484`; run [47507895542](https://github.com/ardiyanw12/NOCingDASH/actions/runs/47507895542).
+- [ ] Complete dependency graph security/license review and generate/retain complete SBOM for scoped artifacts, including decisions on frontend and container-image coverage.
+- [ ] Close Phase 0 only after dependency evidence and all required acceptance gates are verified.
 
-Status: No product code work has started. See [PROGRESS.md](PROGRESS.md), [BLOCKERS.md](BLOCKERS.md), and [DECISIONS.md](DECISIONS.md).
+Status: Phase 0 remains open pending dependency/license/vulnerability evidence and suitable SBOM. Product routes/workflows remain unimplemented. See `PROGRESS.md`, `BLOCKERS.md`, and `DECISIONS.md`.
