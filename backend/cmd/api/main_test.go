@@ -6,6 +6,13 @@ import (
 	"testing"
 )
 
+func TestServerHasReadHeaderTimeout(t *testing.T) {
+	server := newServer(":8080")
+	if server.ReadHeaderTimeout <= 0 {
+		t.Fatal("ReadHeaderTimeout must be positive")
+	}
+}
+
 func TestLiveReturnsOK(t *testing.T) {
 	recorder := httptest.NewRecorder()
 	request := httptest.NewRequest(http.MethodGet, "/live", nil)
